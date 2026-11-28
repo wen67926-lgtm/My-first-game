@@ -1,0 +1,16 @@
+{
+  "title": "窗台上的小貓",
+  "pages": [
+    { "zh": "早上，一隻小橘貓跳上我家的窗台。", "en": "One morning, a little orange cat jumped onto my windowsill." },
+    { "zh": "牠肚子餓了，喵喵叫個不停，我給牠一些魚。", "en": "It was hungry and kept meowing. I gave it some fish." },
+    { "zh": "吃飽後，小貓在太陽下伸懶腰。", "en": "After eating, the kitten stretched in the sun." },
+    { "zh": "我拿出一顆毛線球，小貓開心地追著玩。", "en": "I took out a ball of yarn. The kitten chased it happily." },
+    { "zh": "玩累了，小貓縮在我的腿上睡著了。", "en": "Tired from playing, the kitten fell asleep on my lap." },
+    { "zh": "從那天起，小貓每天早上都來找我。", "en": "From that day on, the kitten visited me every morning." }
+  ],
+  "words": [
+    { "page": 2, "zh": "魚", "en": "fish" },
+    { "page": 3, "zh": "太陽", "en": "sun" },
+    { "page": 6, "zh": "早上", "en": "morning" }
+  ]
+}
