@@ -50,8 +50,17 @@
 720×1280 直式，深綠底、圖在上、米白字卡在下：封面 → 每頁故事 → 單字跟讀。
 秒數、顏色、淡入淡出都在 `tools/make-story-video.js` 最上面的「可以調整的設定」裡改。
 
-目前還**沒有**配音功能。使用者提供錄音時，需要再幫工具加上「依錄音停頓決定每頁秒數、合併聲音」的功能。
+## 配音
+
+工具預設用**微軟語音**自動朗讀（中文 zh-TW-HsiaoChenNeural、英文 en-US-JennyNeural，速度 -10%），使用者已同意把故事文字送到微軟的服務。
+- 封面唸標題；故事頁唸「中文 → 停一下 → 英文」；單字頁唸「中文 → 英文 → 停 2 秒讓人跟讀 → 英文」
+- 每頁停留時間會自動跟著聲音長度調整
+- 加 `--silent` 可以做無聲版（輸出成 `<標題>_無聲版.mp4`）
+- 聲音、速度、停頓秒數都在工具最上面的設定裡改
+
+使用者如果改用**自己的錄音**，工具目前還不支援，需要再加功能。
 
 ## 環境
 
-需要 Node、Playwright（雲端環境已內建）、ffmpeg。字型用 WenQuanYi Zen Hei，中文粗體是用 `-webkit-text-stroke` 做出來的，因為這個字型沒有粗體。
+需要 Node、Playwright（雲端環境已內建）、ffmpeg，以及 `pip install edge-tts`（每個新對話要先裝一次）。
+配音要能連到 `speech.platform.bing.com`：雲端環境要選 **my-first-game**（已開放這個網址），用 Default 環境會被擋。字型用 WenQuanYi Zen Hei，中文粗體是用 `-webkit-text-stroke` 做出來的，因為這個字型沒有粗體。
