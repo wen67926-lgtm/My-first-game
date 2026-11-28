@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Libra 的第一個遊戲</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+      font-family: "Arial Rounded MT Bold", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #ffe4ec 0%, #fff6d6 50%, #dff5ff 100%);
+      color: #5a3e4b;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      color: #ff6f91;
+      text-shadow: 3px 3px 0 #fff;
+    }
+
+    .emoji-row {
+      font-size: clamp(36px, 7vw, 60px);
+      letter-spacing: 12px;
+    }
+
+    #cookBtn {
+      font-family: inherit;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: bold;
+      color: #fff;
+      background: #ff8fab;
+      border: none;
+      border-radius: 999px;
+      padding: 36px 64px;
+      min-width: 300px;
+      box-shadow: 0 10px 0 #e0607f, 0 16px 30px rgba(255, 111, 145, 0.35);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      touch-action: manipulation;
+    }
+
+    #cookBtn:active {
+      transform: translateY(8px);
+      box-shadow: 0 2px 0 #e0607f, 0 6px 14px rgba(255, 111, 145, 0.35);
+    }
+
+    .card {
+      min-height: 160px;
+      width: min(90vw, 520px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      border: 5px dashed #ffc2d1;
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    #dishEmoji { font-size: 64px; }
+
+    #dishName {
+      font-size: clamp(36px, 7vw, 60px);
+      font-weight: bold;
+      color: #ff6f91;
+    }
+
+    .hint { font-size: 22px; color: #b08a99; }
+
+    .pop { animation: pop 0.45s ease; }
+
+    @keyframes pop {
+      0%   { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+      60%  { transform: scale(1.12) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Libra 的第一個遊戲</h1>
+  <div class="emoji-row">🍳🍜🍚</div>
+
+  <button id="cookBtn">今天煮什麼？</button>
+
+  <div class="card" id="card">
+    <div id="dishEmoji">🤔</div>
+    <div id="dishName" class="hint">按上面的按鈕看看吧！</div>
+  </div>
+
+  <script>
+    const dishes = [
+      { name: "番茄炒蛋", emoji: "🍅" },
+      { name: "滷肉飯", emoji: "🍚" },
+      { name: "牛肉麵", emoji: "🍜" },
+      { name: "三杯雞", emoji: "🐔" },
+      { name: "麻婆豆腐", emoji: "🌶️" },
+      { name: "蛋炒飯", emoji: "🍳" },
+      { name: "宮保雞丁", emoji: "🥜" },
+      { name: "蚵仔煎", emoji: "🦪" },
+      { name: "鹹酥雞", emoji: "🍗" },
+      { name: "水餃", emoji: "🥟" }
+    ];
+
+    const btn = document.getElementById("cookBtn");
+    const card = document.getElementById("card");
+    const nameEl = document.getElementById("dishName");
+    const emojiEl = document.getElementById("dishEmoji");
+    let last = -1;
+
+    btn.addEventListener("click", () => {
+      let i;
+      do { i = Math.floor(Math.random() * dishes.length); } while (i === last);
+      last = i;
+
+      nameEl.classList.remove("hint");
+      nameEl.textContent = dishes[i].name;
+      emojiEl.textContent = dishes[i].emoji;
+
+      card.classList.remove("pop");
+      void card.offsetWidth; // 重新觸發動畫
+      card.classList.add("pop");
+    });
+  </script>
+</body>
+</html>
