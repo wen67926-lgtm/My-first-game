@@ -1,0 +1,16 @@
+{
+  "title": "雨天裡的小狗",
+  "pages": [
+    { "zh": "下雨天，我在屋簷下看見一隻淋濕的小狗。", "en": "One rainy day, I saw a wet little puppy under a roof." },
+    { "zh": "我用毛巾把小狗擦乾，還給牠一碗水。", "en": "I dried the puppy with a towel and gave it a bowl of water." },
+    { "zh": "小狗的脖子上有一個名牌，寫著「豆豆」。", "en": "The puppy had a name tag. It said “Doudou.”" },
+    { "zh": "我想，豆豆的家人一定很想牠回家。", "en": "I thought, “Doudou’s family must want it to come home.”" },
+    { "zh": "雨停了，我照著名牌上的地址，帶豆豆回家。", "en": "The rain stopped. I followed the address and took Doudou home." },
+    { "zh": "小女孩抱住豆豆說：「謝謝你！」我也笑了。", "en": "A little girl hugged Doudou. “Thank you!” she said. I smiled, too." }
+  ],
+  "words": [
+    { "page": 2, "zh": "毛巾", "en": "towel" },
+    { "page": 4, "zh": "回家", "en": "home" },
+    { "page": 6, "zh": "謝謝你", "en": "thank you" }
+  ]
+}
