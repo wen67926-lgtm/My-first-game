@@ -63,7 +63,9 @@ body{width:720px;height:1280px;background:${C.bg};color:${C.text};position:relat
 .en{font-size:29px;line-height:1.4;margin-top:22px;color:${C.en};font-family:"DejaVu Sans",Arial,sans-serif}
 .num{position:absolute;left:44px;top:1205px;color:${C.num};font-size:24px;letter-spacing:2px;font-family:"DejaVu Sans",Arial,sans-serif}
 .title{position:absolute;left:0;top:820px;width:720px;height:460px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:20px;
   text-align:center;padding:0 30px;color:${C.card};font-size:76px;-webkit-text-stroke:2px ${C.card};letter-spacing:8px}
+.series{font-size:34px;-webkit-text-stroke:0.8px ${C.card};letter-spacing:6px;color:${C.num}}
 .head{position:absolute;top:30px;width:720px;text-align:center;color:${C.card};font-size:34px;-webkit-text-stroke:1px ${C.card};letter-spacing:4px}
 .word{position:absolute;left:0;top:820px;width:720px;height:360px;background:${C.card};display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:18px}
@@ -75,8 +77,10 @@ const img = n => `<img class="img" src="file://${images[n - 1]}">`;
 
 // 每個畫面：[內容 HTML, 無聲版秒數, 要唸的內容]
 // 要唸的內容是一串：{ zh: '...' } / { en: '...' } / { gap: 秒數 }
-const slides = [[`${img(1)}<div class="title">${esc(story.title)}</div>`, SECONDS.cover,
-  [{ zh: story.title }]]];
+// 系列作可以在 story.json 加 "series"（例如「夜市美食 第 1 集」），會顯示在標題上方
+const seriesHtml = story.series ? `<div class="series">${esc(story.series)}</div>` : '';
+const slides = [[`${img(1)}<div class="title">${seriesHtml}<div>${esc(story.title)}</div></div>`, SECONDS.cover,
+  story.series ? [{ zh: story.series }, { gap: 0.4 }, { zh: story.title }] : [{ zh: story.title }]]];
 story.pages.forEach((p, i) => slides.push([
   `${img(i + 1)}<div class="card"><div class="zh">${esc(p.zh)}</div><div class="en">${esc(p.en)}</div></div>
    <div class="num">${pad(i + 1)} / ${pad(total)}</div>`, SECONDS.page,
@@ -101,7 +105,11 @@ function makeNarration(parts, out, work) {
     } else {
       const lang = part.zh ? 'zh' : 'en';
       const mp3 = path.join(work, `part-${k}.mp3`);
-      const ttsArgs = ['--voice', VOICE[lang], `--rate=${RATE}`, '--text', part[lang], '--write-media', mp3];
+      // story.json 裡可以用 "voice" 換這個故事的聲音，例如：
+      // "voice": { "zh": "zh-TW-HsiaoYuNeural", "zhPitch": "+25Hz", "en": "en-US-AnaNeural" }
+      const v = story.voice || {};
+      const ttsArgs = ['--voice', v[lang] || VOICE[lang], `--rate=${v.rate || RATE}`,
+        `--pitch=${v[lang + 'Pitch'] || '+0Hz'}`, '--text', part[lang], '--write-media', mp3];
       if (process.env.HTTPS_PROXY) ttsArgs.unshift('--proxy', process.env.HTTPS_PROXY);
       execFileSync('edge-tts', ttsArgs, { stdio: ['ignore', 'ignore', 'inherit'] });
       execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ar', '24000', '-ac', '1', wav]);

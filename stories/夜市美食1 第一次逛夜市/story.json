@@ -1,0 +1,18 @@
+{
+  "series": "夜市美食 第 1 集",
+  "title": "第一次逛夜市",
+  "voice": { "zh": "zh-TW-HsiaoYuNeural", "zhPitch": "+25Hz", "en": "en-US-AnaNeural" },
+  "pages": [
+    { "zh": "晚上，我和家人來到熱鬧的夜市，到處都是燈。", "en": "In the evening, my family and I went to a busy night market. There were lights everywhere." },
+    { "zh": "第一站，我買了一塊比臉還大的雞排！", "en": "First, I bought a piece of fried chicken bigger than my face!" },
+    { "zh": "老闆在鐵板上煎蚵仔煎，好香喔。", "en": "The cook made an oyster omelet on a hot grill. It smelled so good." },
+    { "zh": "我喝了一杯珍珠奶茶，珍珠 QQ 的。", "en": "I drank a cup of bubble tea. The pearls were chewy." },
+    { "zh": "我聞到臭豆腐的味道，鼓起勇氣吃一口，好好吃！", "en": "I smelled stinky tofu. I was brave and took a bite. Yummy!" },
+    { "zh": "吃得好飽，我摸摸肚子說：「下次還要來！」", "en": "I was so full. I patted my tummy and said, “Let’s come again!”" }
+  ],
+  "words": [
+    { "page": 2, "zh": "雞排", "en": "fried chicken" },
+    { "page": 4, "zh": "珍珠奶茶", "en": "bubble tea" },
+    { "page": 5, "zh": "臭豆腐", "en": "stinky tofu" }
+  ]
+}
