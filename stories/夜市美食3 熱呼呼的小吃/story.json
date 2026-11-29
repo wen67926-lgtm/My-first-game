@@ -1,0 +1,17 @@
+{
+  "series": "夜市美食 第 3 集",
+  "title": "熱呼呼的小吃",
+  "pages": [
+    { "zh": "天氣變冷了，我想吃熱呼呼的東西！", "en": "The weather got cold. I wanted something hot!" },
+    { "zh": "老闆從爐子裡拿出胡椒餅，外皮脆脆的。", "en": "The cook took pepper buns out of the oven. They were crispy." },
+    { "zh": "大腸包小腸，就是大香腸夾小香腸！", "en": "“Big sausage wraps small sausage” is a sausage in a rice sausage!" },
+    { "zh": "一碗熱熱的蚵仔麵線，讓我的手暖暖的。", "en": "A hot bowl of oyster noodles warmed my hands." },
+    { "zh": "我咬了一口刈包，裡面有肉和花生粉。", "zhSay": "我咬了一口掛包，裡面有肉和花生粉。", "en": "I took a bite of a gua bao. It had meat and peanut powder." },
+    { "zh": "最後我挑了滷味。夜市真好玩，下次見！", "en": "Last, I picked some braised snacks. The night market is fun. See you next time!" }
+  ],
+  "words": [
+    { "page": 1, "zh": "熱", "en": "hot" },
+    { "page": 3, "zh": "香腸", "en": "sausage" },
+    { "page": 4, "zh": "麵線", "en": "noodles" }
+  ]
+}
