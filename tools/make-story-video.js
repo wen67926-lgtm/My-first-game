@@ -26,7 +26,7 @@ const COLORS = { bg: '#143a2c', card: '#fbf6e6', text: '#143a2c', en: '#3d5a4c',
 // pitch 是半音（越大越高），rate 是速度（1 = 正常，小於 1 比較慢）
 // Chirp3-HD 的聲音不支援調 pitch，所以英文不設 pitch
 const GOOGLE_VOICE = {
-  zh: { name: 'cmn-TW-Wavenet-A', languageCode: 'cmn-TW', pitch: 6, rate: 0.95 },
+  zh: { name: 'cmn-TW-Wavenet-A', languageCode: 'cmn-TW', pitch: 0, rate: 0.95 }, // 使用者要正常音調
   en: { name: 'en-US-Chirp3-HD-Kore', languageCode: 'en-US', rate: 0.9 },
 };
 // 微軟語音（加 --edge 才會用）

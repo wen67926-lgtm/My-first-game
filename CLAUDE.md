@@ -79,7 +79,7 @@
 
 ## Google 語音（已完成，現在是預設）
 
-工具預設用 Google 語音，使用者選的聲音：中文 `cmn-TW-Wavenet-A`（pitch +6、速度 0.95，像小朋友）、英文 `en-US-Chirp3-HD-Kore`（速度 0.9）。設定在工具最上面的 `GOOGLE_VOICE`。
+工具預設用 Google 語音，使用者選的聲音：中文 `cmn-TW-Wavenet-A`（**正常音調**，速度 0.95；使用者試過調高後要改回正常）、英文 `en-US-Chirp3-HD-Kore`（速度 0.9）。設定在工具最上面的 `GOOGLE_VOICE`。
 - 某個故事要微調：story.json 加 `"googleVoice": { "zh": { "pitch": 4 } }`
 - 加 `--edge` 改回免費微軟語音（不能商業用）
 - 金鑰問題排查紀錄如下（已解決，原因是使用者在環境設定裡打錯字）
