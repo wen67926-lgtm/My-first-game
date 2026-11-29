@@ -89,9 +89,19 @@ const img = n => `<img class="img" src="file://${images[n - 1]}">`;
 // 每個畫面：[內容 HTML, 無聲版秒數, 要唸的內容]
 // 要唸的內容是一串：{ zh: '...' } / { en: '...' } / { gap: 秒數 }
 // 系列作可以在 story.json 加 "series"（例如「夜市美食 第 1 集」），會顯示在標題上方
+function numToZh(s) {
+  const d = '零一二三四五六七八九';
+  return s.replace(/第\s*(\d+)\s*集/g, (_, n) => {
+    n = Number(n);
+    const t = n >= 10 ? (n >= 20 ? d[Math.floor(n / 10)] : '') + '十' + (n % 10 ? d[n % 10] : '') : d[n];
+    return `第${t}集`;
+  });
+}
 const seriesHtml = story.series ? `<div class="series">${esc(story.series)}</div>` : '';
 const slides = [[`${img(1)}<div class="title">${seriesHtml}<div>${esc(story.title)}</div></div>`, SECONDS.cover,
-  story.series ? [{ zh: story.series }, { gap: 0.4 }, { zh: story.title }] : [{ zh: story.title }]]];
+  // 唸系列名稱時，阿拉伯數字改成國字（「第 2 集」→「第二集」），不然會被唸成「第兩集」
+  story.series ? [{ zh: story.seriesSay || numToZh(story.series) }, { gap: 0.4 }, { zh: story.title }]
+    : [{ zh: story.title }]]];
 story.pages.forEach((p, i) => slides.push([
   `${img(i + 1)}<div class="card"><div class="zh">${esc(p.zh)}</div><div class="en">${esc(p.en)}</div></div>
    <div class="num">${pad(i + 1)} / ${pad(total)}</div>`, SECONDS.page,
