@@ -1,0 +1,17 @@
+{
+  "series": "夜市美食 第 2 集",
+  "title": "甜甜的夜市",
+  "pages": [
+    { "zh": "今天晚上，我又來到夜市，這次要找甜點！", "en": "Tonight, I came back to the night market. This time, I wanted desserts!" },
+    { "zh": "我買了一串亮晶晶的糖葫蘆，酸酸甜甜的。", "en": "I bought a stick of shiny candied strawberries. They were sweet and sour." },
+    { "zh": "老闆把地瓜球壓一壓，它們變得又圓又大！", "en": "The cook pressed the sweet potato balls. They got big and round!" },
+    { "zh": "雞蛋糕做成小動物的樣子，好可愛喔。", "en": "The egg cakes looked like little animals. So cute!" },
+    { "zh": "我吃了一碗豆花，又滑又嫩。", "en": "I ate a bowl of tofu pudding. It was soft and smooth." },
+    { "zh": "最後來一碗剉冰，冰冰涼涼好舒服！", "en": "Last, I had a bowl of shaved ice. It was cold and yummy!" }
+  ],
+  "words": [
+    { "page": 1, "zh": "甜點", "en": "dessert" },
+    { "page": 3, "zh": "地瓜", "en": "sweet potato" },
+    { "page": 6, "zh": "剉冰", "en": "shaved ice" }
+  ]
+}
