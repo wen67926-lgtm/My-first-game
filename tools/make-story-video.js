@@ -84,12 +84,13 @@ const slides = [[`${img(1)}<div class="title">${seriesHtml}<div>${esc(story.titl
 story.pages.forEach((p, i) => slides.push([
   `${img(i + 1)}<div class="card"><div class="zh">${esc(p.zh)}</div><div class="en">${esc(p.en)}</div></div>
    <div class="num">${pad(i + 1)} / ${pad(total)}</div>`, SECONDS.page,
-  [{ zh: p.zh }, { gap: GAP }, { en: p.en }]]));
+  // 字幕和唸的內容可以不一樣：加 "zhSay" / "enSay" 就會唸這個，字幕還是顯示 zh / en
+  [{ zh: p.zhSay || p.zh }, { gap: GAP }, { en: p.enSay || p.en }]]));
 (story.words || []).forEach(w => slides.push([
   `<div class="head">單字跟讀</div>${img(w.page)}
    <div class="word"><div class="wzh">${esc(w.zh)}</div><div class="wen">${esc(w.en)}</div></div>
    <div class="wnum">${w.page} / ${total}</div>`, SECONDS.word,
-  [{ zh: w.zh }, { gap: GAP }, { en: w.en }, { gap: FOLLOW_GAP }, { en: w.en }]]));
+  [{ zh: w.zhSay || w.zh }, { gap: GAP }, { en: w.enSay || w.en }, { gap: FOLLOW_GAP }, { en: w.enSay || w.en }]]));
 
 const duration = f => parseFloat(execFileSync('ffprobe',
   ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
