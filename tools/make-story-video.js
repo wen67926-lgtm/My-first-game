@@ -7,8 +7,9 @@
 //   1.jpg、2.jpg ...   每頁一張圖（.jpg / .jpeg / .png / .webp 都可以），編號對應頁數
 // 輸出：同一個資料夾裡的 <標題>.mp4（1080x1920 直式，1080p）
 //
-// 配音：預設用微軟語音（edge-tts，需要能連到 speech.platform.bing.com）自動朗讀，
-//       每頁停留時間會跟著聲音長度調整。加 --silent 就做沒有聲音的版本。
+// 配音：預設用 Google 語音（有商業授權，金鑰由雲端環境的 proxy 自動加上），
+//       每頁停留時間會跟著聲音長度調整。
+//       加 --edge 改用免費的微軟語音（只適合不賺錢的用途），加 --silent 做沒有聲音的版本。
 
 const fs = require('fs');
 const path = require('path');
@@ -21,6 +22,14 @@ const SECONDS = { cover: 3.5, page: 6.5, word: 4.5 }; // 無聲版：每種頁�
 const FADE = 0.5;                                     // 換頁淡入淡出秒數
 const SCALE = 1.5;                                    // 畫質：1 = 720p，1.5 = 1080p
 const COLORS = { bg: '#143a2c', card: '#fbf6e6', text: '#143a2c', en: '#3d5a4c', num: '#cfe0d6' };
+// Google 語音（預設）：使用者選的「小朋友感」聲音
+// pitch 是半音（越大越高），rate 是速度（1 = 正常，小於 1 比較慢）
+// Chirp3-HD 的聲音不支援調 pitch，所以英文不設 pitch
+const GOOGLE_VOICE = {
+  zh: { name: 'cmn-TW-Wavenet-A', languageCode: 'cmn-TW', pitch: 6, rate: 0.95 },
+  en: { name: 'en-US-Chirp3-HD-Kore', languageCode: 'en-US', rate: 0.9 },
+};
+// 微軟語音（加 --edge 才會用）
 const VOICE = { zh: 'zh-TW-HsiaoChenNeural', en: 'en-US-JennyNeural' }; // 中文、英文的聲音
 const RATE = '-10%';          // 說話速度（負的比較慢，適合學習）
 const LEAD = 0.7;             // 換頁後等幾秒才開始唸
@@ -31,6 +40,7 @@ const FOLLOW_GAP = 2.0;       // 單字跟讀：唸完留幾秒讓人跟著唸
 
 const argv = process.argv.slice(2);
 const silent = argv.includes('--silent');
+const useEdge = argv.includes('--edge');
 const storyArg = argv.find(a => !a.startsWith('--'));
 const storyDir = path.resolve(storyArg || '');
 const jsonPath = path.join(storyDir, 'story.json');
@@ -97,6 +107,25 @@ const duration = f => parseFloat(execFileSync('ffprobe',
   ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
 // 把一個畫面要唸的內容做成一個 wav 檔，回傳秒數
+// 用 Google 語音把一句話做成 mp3。金鑰由 proxy 自動加上，所以這裡不用帶。
+// story.json 可以加 "googleVoice": { "zh": { "pitch": 4 } } 微調某個故事的聲音
+function googleTTS(text, v, mp3) {
+  const audioConfig = { audioEncoding: 'MP3', speakingRate: v.rate || 1 };
+  if (v.pitch !== undefined) audioConfig.pitch = v.pitch;
+  const body = JSON.stringify({
+    input: { text }, voice: { languageCode: v.languageCode, name: v.name }, audioConfig,
+  });
+  const res = execFileSync('curl', ['-sS', '-X', 'POST', '-H', 'Content-Type: application/json',
+    '--data-binary', '@-', 'https://texttospeech.googleapis.com/v1/text:synthesize'],
+  { input: body, maxBuffer: 64 * 1024 * 1024 }).toString();
+  const data = JSON.parse(res);
+  if (!data.audioContent) {
+    console.error('Google 語音失敗：', res.slice(0, 300));
+    process.exit(1);
+  }
+  fs.writeFileSync(mp3, Buffer.from(data.audioContent, 'base64'));
+}
+
 function makeNarration(parts, out, work) {
   const pieces = [];
   parts.forEach((part, k) => {
@@ -107,13 +136,17 @@ function makeNarration(parts, out, work) {
     } else {
       const lang = part.zh ? 'zh' : 'en';
       const mp3 = path.join(work, `part-${k}.mp3`);
-      // story.json 裡可以用 "voice" 換這個故事的聲音，例如：
-      // "voice": { "zh": "zh-TW-HsiaoYuNeural", "zhPitch": "+25Hz", "en": "en-US-AnaNeural" }
-      const v = story.voice || {};
-      const ttsArgs = ['--voice', v[lang] || VOICE[lang], `--rate=${v.rate || RATE}`,
-        `--pitch=${v[lang + 'Pitch'] || '+0Hz'}`, '--text', part[lang], '--write-media', mp3];
-      if (process.env.HTTPS_PROXY) ttsArgs.unshift('--proxy', process.env.HTTPS_PROXY);
-      execFileSync('edge-tts', ttsArgs, { stdio: ['ignore', 'ignore', 'inherit'] });
+      if (useEdge) {
+        // story.json 裡可以用 "voice" 換這個故事的微軟聲音，例如：
+        // "voice": { "zh": "zh-TW-HsiaoYuNeural", "zhPitch": "+25Hz", "en": "en-US-AnaNeural" }
+        const v = story.voice || {};
+        const ttsArgs = ['--voice', v[lang] || VOICE[lang], `--rate=${v.rate || RATE}`,
+          `--pitch=${v[lang + 'Pitch'] || '+0Hz'}`, '--text', part[lang], '--write-media', mp3];
+        if (process.env.HTTPS_PROXY) ttsArgs.unshift('--proxy', process.env.HTTPS_PROXY);
+        execFileSync('edge-tts', ttsArgs, { stdio: ['ignore', 'ignore', 'inherit'] });
+      } else {
+        googleTTS(part[lang], { ...GOOGLE_VOICE[lang], ...((story.googleVoice || {})[lang] || {}) }, mp3);
+      }
       execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ar', '24000', '-ac', '1', wav]);
     }
     pieces.push(wav);

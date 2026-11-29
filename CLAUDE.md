@@ -77,7 +77,14 @@
 使用者如果改用**自己的錄音**，工具目前還不支援，需要再加功能。
 使用者不會英文，沒辦法自己錄英文配音。
 
-## 改用 Google 語音（進行中）
+## Google 語音（已完成，現在是預設）
+
+工具預設用 Google 語音，使用者選的聲音：中文 `cmn-TW-Wavenet-A`（pitch +6、速度 0.95，像小朋友）、英文 `en-US-Chirp3-HD-Kore`（速度 0.9）。設定在工具最上面的 `GOOGLE_VOICE`。
+- 某個故事要微調：story.json 加 `"googleVoice": { "zh": { "pitch": 4 } }`
+- 加 `--edge` 改回免費微軟語音（不能商業用）
+- 金鑰問題排查紀錄如下（已解決，原因是使用者在環境設定裡打錯字）
+
+### 當初的設定紀錄
 
 使用者想把影片上傳平台、可能開廣告，所以要改用**有商業授權**的 Google Cloud Text-to-Speech（Azure 註冊失敗兩次，已放棄）。
 - 使用者已開好 Google Cloud（專案 My First Project、免費試用、預算提醒 NT$100），已啟用 Cloud Text-to-Speech API，建了限定 TTS 的 API 金鑰
