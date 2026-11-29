@@ -5,7 +5,7 @@
 // 故事資料夾裡要有：
 //   story.json         標題、每頁中英文、單字跟讀（格式見 stories/雨天裡的小狗/story.json）
 //   1.jpg、2.jpg ...   每頁一張圖（.jpg / .jpeg / .png / .webp 都可以），編號對應頁數
-// 輸出：同一個資料夾裡的 <標題>.mp4（720x1280 直式）
+// 輸出：同一個資料夾裡的 <標題>.mp4（1080x1920 直式，1080p）
 //
 // 配音：預設用微軟語音（edge-tts，需要能連到 speech.platform.bing.com）自動朗讀，
 //       每頁停留時間會跟著聲音長度調整。加 --silent 就做沒有聲音的版本。
@@ -19,6 +19,7 @@ const { chromium } = require('playwright');
 // ===== 可以調整的設定 =====
 const SECONDS = { cover: 3.5, page: 6.5, word: 4.5 }; // 無聲版：每種頁面停留幾秒
 const FADE = 0.5;                                     // 換頁淡入淡出秒數
+const SCALE = 1.5;                                    // 畫質：1 = 720p，1.5 = 1080p
 const COLORS = { bg: '#143a2c', card: '#fbf6e6', text: '#143a2c', en: '#3d5a4c', num: '#cfe0d6' };
 const VOICE = { zh: 'zh-TW-HsiaoChenNeural', en: 'en-US-JennyNeural' }; // 中文、英文的聲音
 const RATE = '-10%';          // 說話速度（負的比較慢，適合學習）
@@ -126,7 +127,8 @@ function makeNarration(parts, out, work) {
 (async () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'story-'));
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
+  // 版面用 720x1280 排，畫成 1.5 倍 → 1080x1920（1080p）
+  const page = await browser.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: SCALE });
   const pngs = [];
   for (let i = 0; i < slides.length; i++) {
     const htmlFile = path.join(work, 'slide.html');
