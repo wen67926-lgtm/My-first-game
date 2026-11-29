@@ -75,6 +75,20 @@
   3. 熱呼呼的小吃：胡椒餅、大腸包小腸、蚵仔麵線、刈包、滷味
 
 使用者如果改用**自己的錄音**，工具目前還不支援，需要再加功能。
+使用者不會英文，沒辦法自己錄英文配音。
+
+## 改用 Google 語音（進行中）
+
+使用者想把影片上傳平台、可能開廣告，所以要改用**有商業授權**的 Google Cloud Text-to-Speech（Azure 註冊失敗兩次，已放棄）。
+- 使用者已開好 Google Cloud（專案 My First Project、免費試用、預算提醒 NT$100），已啟用 Cloud Text-to-Speech API，建了限定 TTS 的 API 金鑰
+- 金鑰存在雲端環境 **my-first-game** 的「網路密鑰」：主機 `texttospeech.googleapis.com`、標頭 `X-Goog-Api-Key`，由 proxy 自動加上。程式**不用帶金鑰**，直接用 curl 呼叫即可
+- 舊對話測試時一直回 `API key not valid`，可能是舊對話沒吃到新設定，也可能金鑰複製錯
+- **下一步**：
+  1. 先測試：`curl -sS -X POST -H "Content-Type: application/json" -d '{"input":{"text":"測試"},"voice":{"languageCode":"cmn-TW"},"audioConfig":{"audioEncoding":"MP3"}}' https://texttospeech.googleapis.com/v1/text:synthesize | head -c 200`，看到 `audioContent` 就是成功
+  2. 還是無效的話：請使用者到 Google Cloud「憑證」確認金鑰，再到環境設定刪掉重加（前綴要留空）
+  3. 成功後：列出 `cmn-TW` 和 `en-US` 的聲音，做幾個試聽 mp3 給使用者選（使用者喜歡小朋友般的聲音，可調高 pitch）
+  4. 在 `tools/make-story-video.js` 加 Google 語音（`"engine": "google"`），呼叫要走 proxy（用 curl），回傳的 base64 解碼成 mp3
+  5. 把三支影片重新配音
 
 ## 環境
 
